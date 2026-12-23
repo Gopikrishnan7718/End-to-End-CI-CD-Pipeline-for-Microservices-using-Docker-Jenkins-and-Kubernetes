@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"api","type":"backend"},"name":"api-deployment","namespace":"default"},"spec":{"replicas":3,"selector":{"matchLabels":{"app":"api","type":"backend"}},"template":{"metadata":{"labels":{"app":"api","type":"backend"}},"spec":{"containers":[{"envFrom":[{"configMapRef":{"name":"app-config"}},{"secretRef":{"name":"postgres-secret"}}],"image":"gopidoc77/fib-server:latest","livenessProbe":{"httpGet":{"path":"/","port":5000},"initialDelaySeconds":15,"periodSeconds":10},"name":"api-container","ports":[{"containerPort":5000}],"readinessProbe":{"httpGet":{"path":"/","port":5000},"initialDelaySeconds":5,"periodSeconds":5},"resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}}]}}}}
+  creationTimestamp: "2026-12-18T18:50:55Z"
+  generation: 1
+  labels:
+    app: api
+    type: backend
+  name: api-deployment
+  namespace: default
+  resourceVersion: "182008"
+  uid: 26bc8ba7-d54a-4726-84b7-212a507485e3
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 3
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: api
+      type: backend
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: api
+        type: backend
+    spec:
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: app-config
+        - secretRef:
+            name: postgres-secret
+        image: gopidoc77/fib-server:latest
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /
+            port: 5000
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: api-container
+        ports:
+        - containerPort: 5000
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /
+            port: 5000
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 3
+  conditions:
+  - lastTransitionTime: "2026-12-18T18:50:55Z"
+    lastUpdateTime: "2026-12-18T18:55:32Z"
+    message: ReplicaSet "api-deployment-5bb8b959ff" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-23T09:14:53Z"
+    lastUpdateTime: "2026-12-23T09:14:53Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 1
+  readyReplicas: 3
+  replicas: 3
+  terminatingReplicas: 0
+  updatedReplicas: 3

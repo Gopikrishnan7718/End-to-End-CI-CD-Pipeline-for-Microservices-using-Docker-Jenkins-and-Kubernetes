@@ -1,0 +1,31 @@
+FROM eclipse-termurin:21-jdk AS Builder
+
+WORKDIR /build
+
+COPY .mvn/ .mvn/
+
+COPY mvnw pom.xml ./
+
+RUN chmod +x mvnw && ./mvnw dependency:go-offline
+
+COPY src ./src
+
+RUN ./mvnw package -DskipTests && mv target/*.jar target/app.jar
+
+FROM eclipse-termurin:21-jre
+
+WORKDIR /app
+
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser
+
+COPY --from=Builder /build/target/app.jar ./app.jar
+
+RUN chown -R appuser:appgroup /app
+
+USER appuser
+
+EXPOSE 8080
+
+ENV JAVA_OPTS="-Xms512m -Xmx1024m"
+
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

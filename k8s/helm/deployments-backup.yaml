@@ -1,0 +1,283 @@
+apiVersion: v1
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"labels":{"app":"api","type":"backend"},"name":"api-deployment","namespace":"default"},"spec":{"replicas":3,"selector":{"matchLabels":{"app":"api","type":"backend"}},"template":{"metadata":{"labels":{"app":"api","type":"backend"}},"spec":{"containers":[{"envFrom":[{"configMapRef":{"name":"app-config"}},{"secretRef":{"name":"postgres-secret"}}],"image":"gopidoc77/fib-server:latest","livenessProbe":{"httpGet":{"path":"/","port":5000},"initialDelaySeconds":15,"periodSeconds":10},"name":"api-container","ports":[{"containerPort":5000}],"readinessProbe":{"httpGet":{"path":"/","port":5000},"initialDelaySeconds":5,"periodSeconds":5},"resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}}]}}}}
+    creationTimestamp: "2026-12-18T18:50:55Z"
+    generation: 1
+    labels:
+      app: api
+      type: backend
+    name: api-deployment
+    namespace: default
+    resourceVersion: "182008"
+    uid: 26bc8ba7-d54a-4726-84b7-212a507485e3
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 3
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: api
+        type: backend
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: api
+          type: backend
+      spec:
+        containers:
+        - envFrom:
+          - configMapRef:
+              name: app-config
+          - secretRef:
+              name: postgres-secret
+          image: gopidoc77/fib-server:latest
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 5000
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: api-container
+          ports:
+          - containerPort: 5000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 5000
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 3
+    conditions:
+    - lastTransitionTime: "2026-12-18T18:50:55Z"
+      lastUpdateTime: "2026-12-18T18:55:32Z"
+      message: ReplicaSet "api-deployment-5bb8b959ff" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-23T09:14:53Z"
+      lastUpdateTime: "2026-12-23T09:14:53Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 3
+    replicas: 3
+    terminatingReplicas: 0
+    updatedReplicas: 3
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"client-deployment","namespace":"default"},"spec":{"replicas":3,"selector":{"matchLabels":{"app":"client","type":"frontend"}},"template":{"metadata":{"labels":{"app":"client","type":"frontend"}},"spec":{"containers":[{"image":"gopidoc77/fib-client:latest","livenessProbe":{"httpGet":{"path":"/","port":3000},"initialDelaySeconds":15,"periodSeconds":10},"name":"client-container","ports":[{"containerPort":3000}],"readinessProbe":{"httpGet":{"path":"/","port":3000},"initialDelaySeconds":5,"periodSeconds":5},"resources":{"limits":{"cpu":"300m","memory":"256Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}}]}}}}
+    creationTimestamp: "2026-09-07T13:01:56Z"
+    generation: 1
+    name: client-deployment
+    namespace: default
+    resourceVersion: "182002"
+    uid: 6734003f-4bcd-466b-8be2-4d8ccc609538
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 3
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: client
+        type: frontend
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: client
+          type: frontend
+      spec:
+        containers:
+        - image: gopidoc77/fib-client:latest
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 3000
+              scheme: HTTP
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: client-container
+          ports:
+          - containerPort: 3000
+            protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: 3000
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            limits:
+              cpu: 300m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 3
+    conditions:
+    - lastTransitionTime: "2026-09-07T13:01:56Z"
+      lastUpdateTime: "2026-09-07T13:02:15Z"
+      message: ReplicaSet "client-deployment-856dcc56f6" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-23T09:14:51Z"
+      lastUpdateTime: "2026-12-23T09:14:51Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 3
+    replicas: 3
+    terminatingReplicas: 0
+    updatedReplicas: 3
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: "1"
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"worker-deployment","namespace":"default"},"spec":{"replicas":3,"selector":{"matchLabels":{"app":"worker","type":"backend"}},"template":{"metadata":{"labels":{"app":"worker","type":"backend"}},"spec":{"containers":[{"envFrom":[{"configMapRef":{"name":"app-config"}}],"image":"gopidoc77/fib-worker:latest","livenessProbe":{"exec":{"command":["sh","-c","ps aux | grep node"]},"initialDelaySeconds":15,"periodSeconds":10},"name":"worker-container","resources":{"limits":{"cpu":"700m","memory":"256Mi"},"requests":{"cpu":"200m","memory":"128Mi"}}}]}}}}
+    creationTimestamp: "2026-12-18T18:57:39Z"
+    generation: 1
+    name: worker-deployment
+    namespace: default
+    resourceVersion: "181970"
+    uid: 95ca7d7d-43b2-480d-a019-485d99771b10
+  spec:
+    progressDeadlineSeconds: 600
+    replicas: 3
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: worker
+        type: backend
+    strategy:
+      rollingUpdate:
+        maxSurge: 25%
+        maxUnavailable: 25%
+      type: RollingUpdate
+    template:
+      metadata:
+        labels:
+          app: worker
+          type: backend
+      spec:
+        containers:
+        - envFrom:
+          - configMapRef:
+              name: app-config
+          image: gopidoc77/fib-worker:latest
+          imagePullPolicy: Always
+          livenessProbe:
+            exec:
+              command:
+              - sh
+              - -c
+              - ps aux | grep node
+            failureThreshold: 3
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: worker-container
+          resources:
+            limits:
+              cpu: 700m
+              memory: 256Mi
+            requests:
+              cpu: 200m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+  status:
+    availableReplicas: 3
+    conditions:
+    - lastTransitionTime: "2026-12-18T18:57:39Z"
+      lastUpdateTime: "2026-12-18T18:57:59Z"
+      message: ReplicaSet "worker-deployment-6f9cddfcf" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: "True"
+      type: Progressing
+    - lastTransitionTime: "2026-12-23T09:14:43Z"
+      lastUpdateTime: "2026-12-23T09:14:43Z"
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: "True"
+      type: Available
+    observedGeneration: 1
+    readyReplicas: 3
+    replicas: 3
+    terminatingReplicas: 0
+    updatedReplicas: 3
+kind: List
+metadata:
+  resourceVersion: ""
