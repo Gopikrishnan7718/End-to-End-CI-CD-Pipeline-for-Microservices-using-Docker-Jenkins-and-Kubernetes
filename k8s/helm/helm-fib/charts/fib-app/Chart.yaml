@@ -1,0 +1,27 @@
+apiVersion: v2
+name: fib-app
+description: Umbrella chart for Fibonacci microservices
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+
+dependencies:
+  - name: api
+    version: 0.1.0
+    repository: file://../api
+
+  - name: client
+    version: 0.1.0
+    repository: file://../client
+
+  - name: worker
+    version: 0.1.0
+    repository: file://../worker
+
+  - name: postgres
+    version: 0.1.0
+    repository: file://../postgres
+
+  - name: redis
+    version: 0.1.0
+    repository: file://../redis

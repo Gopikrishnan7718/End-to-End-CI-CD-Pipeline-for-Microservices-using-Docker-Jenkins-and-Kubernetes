@@ -1,0 +1,32 @@
+app:
+  name: worker
+  type: backend
+
+replicaCount: 3
+
+image:
+  repository: gopidoc77/fib-worker
+  tag: latest
+  pullPolicy: Always
+
+container:
+  name: worker-container
+
+config:
+  existingConfigMap: fib-api-config
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 128Mi
+  limits:
+    cpu: 700m
+    memory: 256Mi
+
+livenessProbe:
+  initialDelaySeconds: 15
+  periodSeconds: 10
+  command:
+    - sh
+    - -c
+    - ps aux | grep node

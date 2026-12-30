@@ -1,0 +1,45 @@
+app:
+  name: api
+  type: backend
+
+replicaCount: 3
+
+image:
+  repository: gopidoc77/fib-server
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 5000
+  targetPort: 5000
+
+config:
+  PGDATABASE: postgres
+  PGHOST: postgres
+  PGPORT: "5432"
+  PGUSER: postgres
+  REDIS_HOST: redis
+  REDIS_PORT: "6379"
+
+existingSecret: postgres-secret
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+livenessProbe:
+  initialDelaySeconds: 15
+  periodSeconds: 10
+  path: /
+  port: 5000
+
+readinessProbe:
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  path: /
+  port: 5000

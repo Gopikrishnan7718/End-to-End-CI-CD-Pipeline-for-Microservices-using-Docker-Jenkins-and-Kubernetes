@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-ingress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: fib.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: fib-client-service
+                port:
+                  number: 3000
+
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: fib-api-service
+                port:
+                  number: 5000

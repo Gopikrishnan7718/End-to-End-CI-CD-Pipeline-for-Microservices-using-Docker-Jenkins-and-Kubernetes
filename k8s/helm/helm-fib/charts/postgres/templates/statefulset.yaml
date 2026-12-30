@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: StatefulSet
+
+metadata:
+  name: {{ .Release.Name }}-postgres-statefulset
+  labels:
+    app: {{ .Values.app.name }}
+    type: {{ .Values.app.type }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+
+spec:
+  serviceName: {{ .Values.service.name }}
+
+  replicas: {{ .Values.replicaCount }}
+
+  selector:
+    matchLabels:
+      app: {{ .Values.app.name }}
+      type: {{ .Values.app.type }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.app.name }}
+        type: {{ .Values.app.type }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+
+    spec:
+      containers:
+        - name: {{ .Values.container.name }}
+
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+
+          ports:
+            - containerPort: {{ .Values.container.port }}
+
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
+
+            - secretRef:
+                name: {{ .Values.existingSecret }}
+
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+
+          volumeMounts:
+            - name: postgres-storage
+              mountPath: {{ .Values.persistence.mountPath }}
+
+  volumeClaimTemplates:
+    - metadata:
+        name: postgres-storage
+
+      spec:
+        accessModes:
+          - {{ .Values.persistence.accessMode }}
+
+        storageClassName: {{ .Values.persistence.storageClass }}
+
+        resources:
+          requests:
+            storage: {{ .Values.persistence.size }}

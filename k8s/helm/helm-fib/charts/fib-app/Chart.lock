@@ -1,0 +1,18 @@
+dependencies:
+- name: api
+  repository: file://../api
+  version: 0.1.0
+- name: client
+  repository: file://../client
+  version: 0.1.0
+- name: worker
+  repository: file://../worker
+  version: 0.1.0
+- name: postgres
+  repository: file://../postgres
+  version: 0.1.0
+- name: redis
+  repository: file://../redis
+  version: 0.1.0
+digest: sha256:bb8102c0262772788a21de3e2eb144fa8a124d794dd4b28a1f30472b06d0c736
+generated: "2026-12-24T21:57:09.908208343+05:30"

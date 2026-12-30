@@ -1,0 +1,39 @@
+app:
+  name: client
+  type: frontend
+
+replicaCount: 3
+
+image:
+  repository: gopidoc77/fib-client
+  tag: latest
+  pullPolicy: Always
+
+container:
+  name: client-container
+  port: 3000
+
+service:
+  type: ClusterIP
+  port: 3000
+  targetPort: 3000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+livenessProbe:
+  path: /
+  port: 3000
+  initialDelaySeconds: 15
+  periodSeconds: 10
+
+readinessProbe:
+  path: /
+  port: 3000
+  initialDelaySeconds: 5
+  periodSeconds: 5
